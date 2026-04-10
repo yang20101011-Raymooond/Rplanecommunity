@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Rplane community</title>
+    <style>
+        body{
+            padding: 0;
+            margin: 0;
+            font-family: "Helvetica", Sans-Serif;
+        }
+        button{
+            font-family: inherit;
+        }
+        .sidebar{
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 250px;
+            padding: 8px 0 8px 8px;
+            background-color: #f5f7fa;
+            border: 1px solid #E0E0E0;
+            overflow-y: auto;
+        }
+        #back-button{
+            border: none;
+            text-align: left;
+            width: fit-content;
+            margin: 10px 0 15px;
+            border-radius: 10px;
+            font-size: 15px;
+            background-color: #f5f7fa;
+            padding: 8px;
+            cursor: pointer;
+        }
+        #back-button:hover{
+            background-color: #dbeafe;
+        }
+        h{
+            font-size: 15px;
+            color: rgb(32,33,36);
+            background-color: #f5f7fa;
+            padding: 8px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .sidebutton{
+            border: none;
+            text-align: left;
+            margin-bottom: 1px;
+            padding: 8px;
+            border-radius: 20px 0 0 20px;
+            font-size: 15px;
+            background-color: #f5f7fa;
+            color: rgb(32,33,36);
+            cursor: pointer;
+            transition: background 0.2s ease, border 0.2s ease;
+        }
+        .sidebutton:hover{
+            background-color: #E0E0E0;
+        }
+        .sidebutton.active{
+            background-color: #dbeafe;
+            border-right: 4px solid rgb(59,82,201);
+        }
+        .content{
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+        .aircraft{
+            display: none;
+        }
+        h1{
+            color: #FFF;
+            background: linear-gradient(to right, rgb(59,82,201), #FFF);
+            margin-left: 10px;
+            padding: 10px 0 10px 10px;
+            font-size: 30px;
+            font-weight: normal;
+            font-family: "Times New Roman", Times, serif;
+        }
+        h2{
+            font-size: 24px;
+            color: rgb(32,33,36);
+            margin-top: 0;
+            text-decoration: underline;
+        }
+        h3{
+            font-size: 16px;
+        }
+        h4{
+            font-size: 15px;
+            font-weight: normal;
+            margin-top: 0;
+            margin-bottom: 0;
+            padding-top: 8px;
+        }
+        h5{
+            font-size: 15px;
+            font-weight: normal;
+            margin-top: 0;
+            margin-bottom: 80px;
+            padding-top: 8px;
+        }
+        .note_discription{
+            font-size: 15px;
+            font-weight: normal;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+        .aircraft_layout{
+            display: flex;
+            flex-direction: column;
+            padding: 0 20px 0 20px;
+            max-width: 1200px;
+            margin: 30px auto 0 auto;
+        }
+        .gallery{
+            width: 80%;
+            overflow: hidden;
+        }
+        .gallery_track{
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .gallery_track img{
+            width: 100%;
+            height: auto;
+            flex-shrink: 0;
+        }
+        .gallery_controls{
+            width: 100%;
+            text-align: center;
+        }
+        .gallery_controls button{
+            border: none;
+            background-color: #FFF;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 5px;
+            gap: 15px;
+        }
+        .post_entrance{
+            text-align: right;
+            padding-bottom: 0;
+            font-size: 14px;
+        }
+        .aircraft_table{
+            width: 80%;
+            border-collapse: collapse;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+        .aircraft_table td{
+            border-bottom: 1px solid #e5e5e5;
+            padding: 8px 0;
+        }
+        .aircraft_table td:first-child{
+            font-weight: bold;
+            
+        }
+    </style>
+<body>
+    <div class="sidebar">
+        <button id="back-button" onclick="window.location.href='http://www.rplanecommunity.com/main_page.php'">←Back</button>
+        <h>Some Information About Commercial Aircraft</h>
+        <button class="sidebutton active" onclick="showAircraft('a320', this)">Aibus A320(series)</button>
+        <button class="sidebutton" onclick="showAircraft('a330', this)">Aibus A330(series)</button>
+        <button class="sidebutton" onclick="showAircraft('a340', this)">Aibus A340(series)</button>
+        <button class="sidebutton" onclick="showAircraft('a350', this)">Aibus A350(series)</button>
+        <button class="sidebutton" onclick="showAircraft('a380', this)">Aibus A380</button>
+        <button class="sidebutton" onclick="showAircraft('a300', this)">Aibus A300</button>
+        <button class="sidebutton" onclick="showAircraft('a310', this)">Aibus A310</button>
+        <button class="sidebutton" onclick="showAircraft('b737', this)">Boeing B737(series)</button>
+        <button class="sidebutton" onclick="showAircraft('b747', this)">Boeing B747(series)</button>
+        <button class="sidebutton" onclick="showAircraft('b757', this)">Boeing B757(series)</button>
+        <button class="sidebutton" onclick="showAircraft('b767', this)">Boeing B767(series)</button>
+        <button class="sidebutton" onclick="showAircraft('b777', this)">Boeing B777(series)</button>
+        <button class="sidebutton" onclick="showAircraft('b787', this)">Boeing B787(series)</button>
+        <button class="sidebutton" onclick="showAircraft('b707', this)">Boeing B707</button>
+        <button class="sidebutton" onclick="showAircraft('b717', this)">Boeing B717</button>
+        <button class="sidebutton" onclick="showAircraft('b727', this)">Boeing B727</button>
+    </div>
+    <div class="content">
+        <div id="a320" class="aircraft" style="display:block">
+            <h1>Airbus A320 Family</h1>
+            <div class="aircraft_layout">
+                <h2>A320-200, aircraft ICAO type code: A320, IATA code: 320</h2>
+                <div class="note_discription">Note: specific aircraft type: A320-211, A320-212, A320-214, A320-231, A320-232, A320-233 depending on the type of their engines. For second digit, 1 refer to CFM56 engine, 3 refer to IAE VF2500 engine, for last digit 1, 2, 3, 4 represent engine's specific type.</div>
+                <h3>Photo of aircraft</h3>
+                <div class="gallery">
+                    <div class="gallery_track" id="gallery-a320">
+                        <img src="a320-easyjet_OE-IJZ.JPG">
+                        <img src="a320-eurowings_D-ABZN.JPG">
+                        <img src="a320-euaircharter_LZ-LAC.JPG">
+                    </div>
+                    <div class="gallery_controls">
+                        <button class="prev_image" onclick="prevImage('gallery-a320')">◀</button>
+                        <button class="next_image" onclick="nextImage('gallery-a320')">▶</button>
+                    </div>
+                    <div class="post_entrance">Want your photo to be on the gallery? <span class="highlight" style="color:rgb(82,119,132); text-decoration:underline; cursor:pointer;" onclick="window.location.href='http://www.rplanecommunity.com/post_page_main.php'">Post here.</span></div>
+                </div>
+                <h3>Aircraft Specification of A320-200</h3>
+                <table class="aircraft_table">
+                    <tr><td>ICAO type code</td><td>A320</td></tr>
+                    <tr><td>IATA code</td><td>320</td></tr>
+                    <tr><td>Length</td><td>37.57 m</td></tr>
+                    <tr><td>Wingspan</td><td>34.10 m</td></tr>
+                    <tr><td>Height</td><td>11.76 m</td></tr>
+                    <tr><td>Passengers</td><td>150–180 PAX</td></tr>
+                    <tr><td>Maximum takeoff weight</td><td>73,500 kg</td></tr>
+                    <tr><td>Maximum landing weight</td><td>64,500 kg</td></tr>
+                    <tr><td>Maximum range</td><td>6,150 km / 3320 NM</td></tr>
+                    <tr><td>Cruise speed</td><td>454 knots / Mach 0.78</td></tr>
+                    <tr><td>V1</td><td>120 knots-145 knots</td></tr>
+                    <tr><td>Vr</td><td>130 knots-155 knots</td></tr>
+                    <tr><td>V2</td><td>135 knots-160 knots</td></tr>
+                    <tr><td>Maximum ceiling</td><td>39,000 ft-41,000 ft / FL390-FL410</td></tr>
+                    <tr><td>Engines</td><td>CFM56-5B or IAE V2500</td></tr>
+                    <tr><td>First flight</td><td>22 February 1987</td></tr>
+                    <tr><td>Entry into service</td><td>18 April 1988</td></tr>
+                    <tr><td>Production status</td><td>End production in 2021, but sitll in service worldwide</td></tr>
+                    <tr><td>Number of Aircraft in service</td><td>3600 to 3700</td></tr>
+                    <tr><td>Number of Aircraft produced</td><td>4752</td></tr>
+                </table>
+                <h4>A320-200 is first aircraft featured with full "glass cockpit" - electronic digital screens, digital fly-by-wire technology, and side-stick controller</h4>
+                <h5>· Fly-by-wire system: A system that replace physical manual controls with electronic controls. The movement of side-stick controller is converted into electronic signals to the flight control computer and it determines the movement of aircraft in response to the signal</h5>
+                <h2>A320neo, aircraft ICAO type code: A20N, IATA code: 32N</h2>
+                <div class="note_discription">Note: specific aircraft type: A320-251N, A320-271N, A320-252N, A320-272N, A320-253N, A320-273N depending on the type of their engines. 5 refer to CFM LEAP-1A engine, 7 refer to P&amp;W PW1100G engine, 1 to 3 represent typical engine's thrust level or specific type.</div>
+                <h3>Photo of aircraft</h3>
+                <div class="gallery">
+                    <div class="gallery_track" id="gallery-a20N">
+                    <img src="a20N-pegasus_TC-NBO.JPG">
+                    <img src="a20N-skyexpress_SX-IOG.JPG">
+                    <img src="a20N-condor_D-ANCZ.jpg">
+                    </div>
+                    <div class="gallery_controls">
+                        <button class="prev_image" onclick="prevImage('gallery-a20N')">◀</button>
+                        <button class="next_image" onclick="nextImage('gallery-a20N')">▶</button>
+                    </div>
+                    <div class="post_entrance">Want your photo to be on the gallery? <span class="highlight" style="color:rgb(82,119,132); text-decoration:underline; cursor:pointer;" onclick="window.location.href='http://www.rplanecommunity.com/post_page_main.php'">Post here.</span></div>
+                </div>
+                <h3>Aircraft Specification of A320neo</h3>
+                <table class="aircraft_table">
+                    <tr><td>ICAO type code</td><td>A20N</td></tr>
+                    <tr><td>IATA code</td><td>32</td></tr>
+                    <tr><td>Length</td><td>37.57 m</td></tr>
+                    <tr><td>Wingspan</td><td>34.10 m</td></tr>
+                    <tr><td>Height</td><td>11.76 m</td></tr>
+                    <tr><td>Passengers</td><td>150–180 PAX</td></tr>
+                    <tr><td>Maximum takeoff weight</td><td>73,500 kg</td></tr>
+                    <tr><td>Maximum landing weight</td><td>64,500 kg</td></tr>
+                    <tr><td>Maximum range</td><td>6,150 km / 3320 NM</td></tr>
+                    <tr><td>Cruise speed</td><td>454 knots / Mach 0.78</td></tr>
+                    <tr><td>V1</td><td>120 knots-145 knots</td></tr>
+                    <tr><td>Vr</td><td>130 knots-155 knots</td></tr>
+                    <tr><td>V2</td><td>135 knots-160 knots</td></tr>
+                    <tr><td>Maximum ceiling</td><td>39,000 ft-41,000 ft / FL390-FL410</td></tr>
+                    <tr><td>Engines</td><td>CFM56-5B or IAE V2500</td></tr>
+                    <tr><td>First flight</td><td>22 February 1987</td></tr>
+                    <tr><td>Entry into service</td><td>18 April 1988</td></tr>
+                    <tr><td>Production status</td><td>End production in 2021, but sitll in service worldwide</td></tr>
+                    <tr><td>Number of Aircraft in service</td><td>3600 to 3700</td></tr>
+                    <tr><td>Number of Aircraft produced</td><td>4752</td></tr>
+                </table>
+                <h4>A320-200 is first aircraft featured with full "glass cockpit" - electronic digital screens, digital fly-by-wire technology, and side-stick controller</h4>
+                <h5>· Fly-by-wire system: A system that replace physical manual controls with electronic controls. The movement of side-stick controller is converted into electronic signals to the flight control computer and it determines the movement of aircraft in response to the signal</h5>
+                <h2>A320neo, aircraft ICAO type code: A20N, IATA code: 32N</h2>
+                <div class="note_discription">Note: specific aircraft type: A320-251N, A320-271N, A320-252N, A320-272N, A320-253N, A320-273N depending on the type of their engines. 5 refer to CFM LEAP-1A engine, 7 refer to P&amp;W PW1100G engine, 1 to 3 represent typical engine's thrust level or specific type.</div>
+                <h3>Photo of aircraft</h3>
+            </div>
+            
+        </div>
+        <div id="a330" class="aircraft">
+            <h1>Airbus A330-200</h1>
+        </div>
+        <div id="a340" class="aircraft">
+            <h1>Airbus A340-300</h1>
+        </div>
+        <div id="a350" class="aircraft">
+            <h1>Airbus A350-900</h1>
+        </div>
+        <div id="a380" class="aircraft">
+            <h1>Airbus A380-800</h1>
+        </div>
+        <div id="a300" class="aircraft">
+            <h1>Airbus A300-600</h1>
+        </div>
+        <div id="a310" class="aircraft">
+            <h1>Airbus A310-300</h1>
+        </div>
+        <div id="b737" class="aircraft">
+            <h1>Boeing B737-800</h1>
+        </div>
+        <div id="b747" class="aircraft">
+            <h1>Boeing B747-400</h1>
+        </div>
+        <div id="b757" class="aircraft">
+            <h1>Boeing B757-200</h1>
+        </div>
+        <div id="b767" class="aircraft">
+            <h1>Boeing B767-300/300ER</h1>
+        </div>
+        <div id="b777" class="aircraft">
+            <h1>Boeing B777-300/300ER</h1>
+        </div>
+        <div id="b787" class="aircraft">
+            <h1>Boeing B787-8</h1>
+        </div>
+        <div id="b707" class="aircraft">
+            <h1>Boeing B707-320</h1>
+        </div>
+        <div id="b717" class="aircraft">
+            <h1>Boeing B717-200</h1>
+        </div>
+        <div id="b727" class="aircraft">
+            <h1>Boeing B727-200</h1>
+        </div>
+        
+    </div>
+    <script>
+        function showAircraft (id, button){
+            let aircraft = document.querySelectorAll(".aircraft");
+            aircraft.forEach(function(item){item.style.display = "none";});
+        
+            document.getElementById(id).style.display = "block";
+            
+            let button_s = document.querySelectorAll(".sidebutton");
+            button_s.forEach(function(btn){btn.classList.remove("active");});
+            
+            /* 给当前按钮加 active */
+            button.classList.add("active");
+        }
+        let Index = {};
+        function showImage_slide(id){
+            document.getElementById(id).style.transform = `translateX(-${Index[id]*100}%)`;
+        }
+        function nextImage(id){
+            let total = document.getElementById(id).children.length;
+            if(Index[id]===undefined){
+                Index[id]=0;
+            }
+            Index[id]++;
+            if(Index[id] >= total){
+                Index[id] = 0;
+            }
+            showImage_slide(id);
+        }
+        function prevImage(id){
+            let total = document.getElementById(id).children.length;
+            if(Index[id]===undefined){
+                Index[id]=0;
+            }
+            Index[id]--;
+            if(Index[id] < 0){
+                Index[id] = total-1;
+            }
+            showImage_slide(id);
+        }
+    </script>
+</body>
+</html>
